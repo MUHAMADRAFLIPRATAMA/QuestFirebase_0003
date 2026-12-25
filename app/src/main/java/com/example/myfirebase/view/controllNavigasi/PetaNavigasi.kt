@@ -18,7 +18,8 @@ import com.example.myfirebase.view.route.DestinasiEntry
 import com.example.myfirebase.view.route.DestinasiHome
 
 @Composable
-fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier: Modifier) {
+fun DataSiswaApp(navController: NavHostController = rememberNavController(), modifier:
+Modifier){
     HostNavigasi(navController = navController)
 }
 
@@ -26,48 +27,32 @@ fun DataSiswaApp(navController: NavHostController = rememberNavController(), mod
 fun HostNavigasi(
     navController: NavHostController,
     modifier: Modifier = Modifier
-) {
-    /* Kembali ke Home dan buang halaman lain dari back stack,
-       supaya Home membuat ViewModel baru dan memuat ulang data */
-    val kembaliKeHome: () -> Unit = {
-        navController.navigate(DestinasiHome.route) {
-            popUpTo(DestinasiHome.route) { inclusive = true }
-        }
-    }
-
-    NavHost(navController = navController, startDestination = DestinasiHome.route,
-        modifier = Modifier) {
+){
+    NavHost(navController = navController, startDestination = DestinasiHome.route, modifier
+    = Modifier ){
         composable(DestinasiHome.route) {
-            HomeScreen(navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+            HomeScreen(navigateToItemEntry = { navController.navigate(DestinasiEntry.route)
+            },
                 navigateToItemUpdate = {
-                    navController.navigate("${DestinasiDetail.route}/${it}")
-                })
+                    navController.navigate("${DestinasiDetail.route}/${it}")})
         }
-        composable(DestinasiEntry.route) {
-            EntrySiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) })
-        }
-        composable(
-            DestinasiDetail.routeWithArgs,
-            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
-                type = NavType.StringType
-            })
-        ) {
-            DetailSiswaScreen(
-                navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
-                navigateBack = { navController.navigateUp() },
-                onDeleted = kembaliKeHome
+        composable(DestinasiEntry.route){
+            EntrySiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) }
             )
         }
-        composable(
-            DestinasiEdit.routeWithArgs,
-            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
-                type = NavType.StringType
-            })
-        ) {
-            EditSiswaScreen(
-                navigateBack = kembaliKeHome,
-                onNavigateUp = { navController.navigateUp() }
-            )
+        composable(DestinasiDetail.routeWithArgs,arguments = listOf(navArgument
+            (DestinasiDetail.itemIdArg) {
+            type = NavType.StringType  })
+        ){
+            DetailSiswaScreen(navigateToEditItem = {navController.navigate("${DestinasiEdit
+                .route}/$it")},
+                navigateBack = { navController.navigate(DestinasiHome.route) })
+        }
+        composable(DestinasiEdit.routeWithArgs, arguments = listOf(navArgument
+            (DestinasiEdit.itemIdArg){
+            type= NavType.StringType})){
+            EditSiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() })
         }
     }
 }
