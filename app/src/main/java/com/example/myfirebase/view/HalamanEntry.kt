@@ -16,7 +16,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -54,13 +53,11 @@ fun EntrySiswaScreen(
 
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
-            errorMessage = viewModel.errorMessage,
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
-                    if (viewModel.addSiswa()) {
-                        navigateBack()
-                    }
+                    viewModel.addSiswa()
+                    navigateBack()
                 }
             },
             modifier = Modifier
@@ -74,7 +71,6 @@ fun EntrySiswaScreen(
 @Composable
 fun EntrySiswaBody(
     uiStateSiswa: UIStateSiswa,
-    errorMessage: String? = null,
     onSiswaValueChange: (DetailSiswa) -> Unit,
     onSaveClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -88,12 +84,6 @@ fun EntrySiswaBody(
             onValueChange = onSiswaValueChange,
             modifier = Modifier.fillMaxWidth()
         )
-        errorMessage?.let {
-            Text(
-                text = it,
-                color = MaterialTheme.colorScheme.error
-            )
-        }
         Button (
             onClick = onSaveClick,
             enabled = uiStateSiswa.isEntryValid,
